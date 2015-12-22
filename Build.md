@@ -18,6 +18,12 @@ NOTE: for RPi2 it is needed not to install and build "tbb" libraries adding to c
 git clone https://github.com/bqlabs/opencv.git
 ```
 
+or
+
+```
+git clone git@github.com:bqlabs/opencv.git
+```
+
 ### Building using cmake
 
 ```
