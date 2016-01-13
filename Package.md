@@ -2,8 +2,7 @@
 
 ### Clone repository
 ```
-git clone https://github.com/bqlabs/opencv.git
-cd opencv
+git clone https://github.com/bqlabs/opencv.git; cd opencv
 ```
 
 ### Package tarball
@@ -17,15 +16,14 @@ tar -czf ../opencv_2.4.9.1.1.orig.tar.gz --exclude='.git*' .
 git checkout debian
 ```
 Edit debian/changelog with **trusty**:
-```
-opencv (2.4.9.1.1) unstable;  ->  opencv (2.4.9.1.1-trusty1) trusty;
-```
+`opencv (2.4.9.1.1) unstable;  ->  opencv (2.4.9.1.1-trusty1) trusty;`
+
 #### Build deb with orig
 ```
 debuild -S -sa
 ```
 #### Build rest deb without orig
-For each serie (**vivid**, **wily**), edit changelog.
+For each serie (**vivid**, **wily**), edit changelog and
 ```
 debuild -S -sd
 ```
