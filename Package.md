@@ -2,7 +2,8 @@
 
 ### Clone repository
 ```
-git clone https://github.com/bqlabs/opencv.git; cd opencv
+git clone https://github.com/bqlabs/opencv.git
+cd opencv
 ```
 
 ### Set version to env
@@ -16,7 +17,7 @@ git checkout horus
 tar -czf ../opencv_$VERSION.orig.tar.gz --exclude='.git*' .
 ```
 
-### Generate debs
+### Generate deb
 ```
 git checkout debian
 ```
