@@ -16,18 +16,18 @@ git checkout horus
 tar -czf ../opencv_$VERSION.orig.tar.gz --exclude='.git*' .
 ```
 
-### Generate deb
+### Generate debs
 ```
 git checkout debian
 ```
 Edit debian/changelog with **trusty**:
 `opencv ($VERSION) unstable;  ->  opencv ($VERSION-trusty1) trusty;`
 
-#### Build deb with orig
+##### Build deb with orig
 ```
 debuild -S -sa
 ```
-#### Build rest deb without orig
+##### Build rest deb without orig
 For each serie (**vivid**, **wily**), edit changelog and
 ```
 debuild -S -sd
