@@ -5,10 +5,15 @@
 git clone https://github.com/bqlabs/opencv.git; cd opencv
 ```
 
+### Set version to env
+```
+export VERSION=2.4.9.1.1
+```
+
 ### Package tarball
 ```
 git checkout horus
-tar -czf ../opencv_2.4.9.1.1.orig.tar.gz --exclude='.git*' .
+tar -czf ../opencv_$VERSION.orig.tar.gz --exclude='.git*' .
 ```
 
 ### Generate deb
@@ -16,7 +21,7 @@ tar -czf ../opencv_2.4.9.1.1.orig.tar.gz --exclude='.git*' .
 git checkout debian
 ```
 Edit debian/changelog with **trusty**:
-`opencv (2.4.9.1.1) unstable;  ->  opencv (2.4.9.1.1-trusty1) trusty;`
+`opencv ($VERSION) unstable;  ->  opencv ($VERSION-trusty1) trusty;`
 
 #### Build deb with orig
 ```
@@ -30,7 +35,9 @@ debuild -S -sd
 
 ### Upload to launchpad
 ```
-dput -f ppa:jesus-arroyo/horus ../opencv_2.4.9.1.1-trusty1_source.changes
-dput -f ppa:jesus-arroyo/horus ../opencv_2.4.9.1.1-vivid1_source.changes
-dput -f ppa:jesus-arroyo/horus ../opencv_2.4.9.1.1-wily1_source.changes
+export RELEASES="trusty vivid wily"
+for RELEASE in $RELEASES
+do
+  dput -f ppa:jesus-arroyo/horus ../opencv_$VERSION-$RELEASE1_source.changes
+done
 ```
