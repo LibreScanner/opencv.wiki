@@ -21,6 +21,7 @@ tar -czf ../opencv_$VERSION.orig.tar.gz --exclude='.git*' .
 git checkout debian
 ```
 Edit debian/changelog with **trusty**:
+
 `opencv ($VERSION) unstable;  ->  opencv ($VERSION-trusty1) trusty;`
 
 ##### Build deb with orig
