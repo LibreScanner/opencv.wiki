@@ -43,6 +43,6 @@ debuild -S -sd
 export RELEASES="trusty vivid wily"
 for RELEASE in $RELEASES
 do
-  dput -f ppa:jesus-arroyo/horus ../opencv_${VERSION}-${RELEASE}1_source.changes
+  dput -f ppa:bqlabs/horus ../opencv_${VERSION}-${RELEASE}1_source.changes
 done
 ```
