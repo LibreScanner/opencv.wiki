@@ -14,7 +14,7 @@ This is a custom version of OpenCV for Linux, that provides the following featur
   HIGHGUI ERROR: V4L: Exposure control in V4L is not supported
   ```
 
-    In Horus OpenCV, if exposure is set to zero, auto-exposure is enabled. Any value greater than zero is applied to absolute exposure.
+    In Horus OpenCV, an exposure value is applied to absolute exposure.
 
 * **FPS can be changed during video acquisition**
 
