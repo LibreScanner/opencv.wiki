@@ -43,6 +43,6 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D WITH_TBB
 
 Then, execute:
 ```
-make -j $(nproc)
+make -j $(nproc-1)
 sudo make install
 ```
