@@ -8,7 +8,7 @@ cd opencv
 
 ### Set version to env
 ```
-export VERSION=2.4.9.1.1
+export VERSION=2.4.13.0.1
 ```
 
 ### Package tarball
