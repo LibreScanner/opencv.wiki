@@ -8,12 +8,12 @@ cd opencv
 
 ### Set version to env
 ```
-export VERSION=2.4.13.0.1
+export VERSION=2.4.9.1.3
 ```
 
 ### Package tarball
 ```
-git checkout horus
+git checkout master
 tar -czf ../opencv_${VERSION}.orig.tar.gz --exclude='.git*' .
 ```
 
@@ -23,26 +23,30 @@ git checkout debian
 ```
 Edit debian/changelog with **trusty**:
 ```
-vi debian/changelog
+sed -i "s/opencv (${VERSION}) unstable/opencv (${VERSION}-trusty1) trusty/;" debian/changelog 
 ```
-
-`opencv ($VERSION) unstable;  ->  opencv ($VERSION-trusty1) trusty;`
 
 ##### Build deb with orig
 ```
 debuild -S -sa
 ```
+
 ##### Build rest deb without orig
-For each serie (**vivid**, **wily**, **xenial**), edit changelog and
 ```
-debuild -S -sd
+export RELEASES="vivid wily xenial";
+for RELEASE in $RELEASES;
+do
+  git checkout -- debian/changelog;
+  sed -i "s/opencv (${VERSION}) unstable/opencv (${VERSION}-${RELEASE}1) ${RELEASE}/;" debian/changelog;
+  debuild -S -sd;
+done
 ```
 
 ### Upload to launchpad
 ```
-export RELEASES="trusty vivid wily"
-for RELEASE in $RELEASES
+export RELEASES="trusty vivid wily xenial";
+for RELEASE in $RELEASES;
 do
-  dput -f ppa:bqlabs/horus ../opencv_${VERSION}-${RELEASE}1_source.changes
+  dput -f ppa:bqlabs/horus-dev ../opencv_${VERSION}-${RELEASE}1_source.changes;
 done
 ```
