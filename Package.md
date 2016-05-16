@@ -33,7 +33,7 @@ vi debian/changelog
 debuild -S -sa
 ```
 ##### Build rest deb without orig
-For each serie (**vivid**, **wily**), edit changelog and
+For each serie (**vivid**, **wily**, **xenial**), edit changelog and
 ```
 debuild -S -sd
 ```
