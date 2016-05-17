@@ -31,7 +31,7 @@ sed -i "s/opencv (${VERSION}) unstable/opencv (${VERSION}-trusty1) trusty/;" deb
 debuild -S -sa
 ```
 
-##### Build rest deb without orig
+##### Build the rest of debs without orig
 ```
 export RELEASES="vivid wily xenial";
 for RELEASE in $RELEASES;
